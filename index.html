@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cyber Lab Academy | CTF Educativo</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="noise"></div>
+  <div class="scanline"></div>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="brand-card">
+      <div class="brand-mark">⚡</div>
+      <div>
+        <h1>Cyber Lab Academy</h1>
+        <p>CTF educativo • ambiente simulado</p>
+      </div>
+    </div>
+
+    <div class="player-mini">
+      <div class="avatar" id="miniAvatar">🧑‍💻</div>
+      <div>
+        <span>Jogador</span>
+        <strong id="miniName">Aluno</strong>
+      </div>
+    </div>
+
+    <div class="xp-card">
+      <div class="row">
+        <span id="levelName">Nível 1 • Recruta Digital</span>
+        <strong id="xpCount">0 XP</strong>
+      </div>
+      <div class="xpbar"><div id="xpBar"></div></div>
+      <div class="row small">
+        <span id="nextLevel">Próximo nível: 100 XP</span>
+        <strong id="coinCount">0 CC</strong>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <button class="nav-btn active" data-screen="dashboard">🏠 Dashboard</button>
+      <button class="nav-btn" data-screen="terminal">⌨️ Terminal</button>
+      <button class="nav-btn" data-screen="missions">🎯 Missões</button>
+      <button class="nav-btn" data-screen="lab">🧪 Laboratório</button>
+      <button class="nav-btn" data-screen="profile">👤 Perfil</button>
+      <button class="nav-btn" data-screen="achievements">🏅 Conquistas</button>
+      <button class="nav-btn" data-screen="report">📄 Relatório</button>
+    </nav>
+
+    <button class="danger-outline" id="resetBtn">Resetar progresso</button>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="mobile-menu" id="mobileMenu">☰</button>
+      <div>
+        <span class="eyebrow">Treinamento seguro</span>
+        <h2 id="screenTitle">Dashboard</h2>
+      </div>
+      <div class="top-actions">
+        <button class="ghost" id="soundBtn">🔊 Som</button>
+        <button class="primary compact" data-screen-jump="missions">Iniciar Treinamento</button>
+      </div>
+    </header>
+
+    <section id="dashboard" class="screen active">
+      <div class="hero-grid">
+        <div class="glass hero">
+          <span class="pill">100% fictício • legal • educativo</span>
+          <h2>Aprenda os fundamentos de pentest em formato de jogo.</h2>
+          <p>
+            Complete missões simuladas, ganhe XP, desbloqueie conquistas e gere um relatório final.
+            Nada aqui executa ataques reais ou acessa sistemas externos.
+          </p>
+          <div class="actions">
+            <button class="primary" data-screen-jump="missions">Começar missões</button>
+            <button class="secondary" data-screen-jump="terminal">Abrir terminal fake</button>
+            <button class="secondary" data-screen-jump="profile">Ver perfil</button>
+          </div>
+        </div>
+
+        <div class="glass bot-panel">
+          <div class="robot">🤖</div>
+          <h3>Mentor Cyber</h3>
+          <p id="mentorText">Bem-vindo! Comece pela missão de Reconhecimento. Use as dicas e aprenda no seu ritmo.</p>
+          <div class="mentor-badges">
+            <span>🟢 Fácil</span>
+            <span>🔒 Seguro</span>
+            <span>🎮 Gameficado</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card"><span>XP Total</span><strong id="dashXp">0</strong></div>
+        <div class="stat-card"><span>CyberCoins</span><strong id="dashCoins">0</strong></div>
+        <div class="stat-card"><span>Missões</span><strong id="dashMissions">0/6</strong></div>
+        <div class="stat-card"><span>Taxa de acerto</span><strong id="dashAccuracy">0%</strong></div>
+      </div>
+
+      <div class="split-grid">
+        <div class="glass">
+          <div class="section-head">
+            <div>
+              <span class="eyebrow">Hoje</span>
+              <h3>Missões diárias</h3>
+            </div>
+            <span class="reward">+20 XP cada</span>
+          </div>
+          <div id="dailyList" class="daily-list"></div>
+        </div>
+
+        <div class="glass">
+          <div class="section-head">
+            <div>
+              <span class="eyebrow">Ranking local</span>
+              <h3>Top jogadores</h3>
+            </div>
+            <button class="secondary mini" id="saveRankBtn">Salvar pontuação</button>
+          </div>
+          <div id="rankingList" class="ranking-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="terminal" class="screen">
+      <div class="glass terminal-wrap">
+        <div class="terminal-top">
+          <span></span><span></span><span></span>
+          <strong>terminal-simulado@cyberlab</strong>
+        </div>
+        <div class="terminal-output" id="terminalOutput">
+          <div class="term-line success">Cyber Lab Terminal iniciado.</div>
+          <div class="term-line">Digite <strong>help</strong> para ver os comandos disponíveis.</div>
+          <div class="term-line warn">Aviso: este terminal é apenas visual e não executa comandos reais.</div>
+        </div>
+        <div class="terminal-input">
+          <span>cyberlab&gt;</span>
+          <input id="terminalInput" autocomplete="off" placeholder="help, scan, whois, dir, report, clear" />
+          <button class="primary compact" id="runCommand">Executar</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="missions" class="screen">
+      <div class="section-head page-head">
+        <div>
+          <span class="eyebrow">Trilha principal</span>
+          <h3>Missões do treinamento</h3>
+          <p>Missões fáceis, com dicas e feedback educativo.</p>
+        </div>
+      </div>
+      <div id="missionCards" class="mission-cards"></div>
+    </section>
+
+    <section id="lab" class="screen">
+      <div class="section-head page-head">
+        <div>
+          <span class="eyebrow">Laboratório</span>
+          <h3 id="labTitle">Escolha uma missão</h3>
+          <p id="labDesc">Clique em uma missão para abrir o desafio.</p>
+        </div>
+        <button class="secondary" data-screen-jump="missions">Voltar às missões</button>
+      </div>
+
+      <div id="labContent" class="lab-content">
+        <div class="glass empty-state">
+          <div class="big-icon">🧪</div>
+          <h3>Nenhuma missão aberta</h3>
+          <p>Selecione uma missão na tela de missões para começar o laboratório.</p>
+          <button class="primary" data-screen-jump="missions">Ver missões</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="profile" class="screen">
+      <div class="profile-grid">
+        <div class="glass profile-card">
+          <div class="profile-avatar">🧑‍💻</div>
+          <label>Nome do jogador</label>
+          <input id="playerNameInput" placeholder="Digite seu nome" />
+          <button class="primary full" id="saveNameBtn">Salvar nome</button>
+          <div class="profile-level" id="profileLevel">Nível 1 • Recruta Digital</div>
+        </div>
+
+        <div class="glass">
+          <div class="section-head">
+            <div>
+              <span class="eyebrow">Estatísticas</span>
+              <h3>Resumo do jogador</h3>
+            </div>
+          </div>
+          <div class="info-grid">
+            <div><span>XP</span><strong id="profileXp">0</strong></div>
+            <div><span>CyberCoins</span><strong id="profileCoins">0</strong></div>
+            <div><span>Pontuação</span><strong id="profileScore">0</strong></div>
+            <div><span>Missões concluídas</span><strong id="profileDone">0/6</strong></div>
+            <div><span>Acertos</span><strong id="profileCorrect">0</strong></div>
+            <div><span>Tentativas</span><strong id="profileAttempts">0</strong></div>
+            <div><span>Taxa de acerto</span><strong id="profileAccuracy">0%</strong></div>
+            <div><span>Última missão</span><strong id="profileLast">Nenhuma</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="achievements" class="screen">
+      <div class="section-head page-head">
+        <div>
+          <span class="eyebrow">Badges</span>
+          <h3>Conquistas desbloqueáveis</h3>
+          <p>Complete ações no jogo para liberar conquistas.</p>
+        </div>
+      </div>
+      <div id="achievementGrid" class="achievement-grid"></div>
+    </section>
+
+    <section id="report" class="screen">
+      <div class="report-grid">
+        <div class="glass">
+          <div class="section-head">
+            <div>
+              <span class="eyebrow">Entrega final</span>
+              <h3>Relatório fictício de pentest</h3>
+              <p>Gere um relatório com os achados do laboratório.</p>
+            </div>
+          </div>
+          <div class="actions">
+            <button class="primary" id="generateReport">Gerar relatório</button>
+            <button class="secondary" id="copyReport">Copiar relatório</button>
+          </div>
+          <textarea id="reportText" rows="18" readonly placeholder="Clique em Gerar relatório..."></textarea>
+        </div>
+
+        <div class="glass">
+          <h3>Checklist do relatório</h3>
+          <div id="reportChecklist" class="checklist"></div>
+          <div class="notice">
+            <strong>Importante:</strong>
+            Este relatório é fictício e serve apenas para treinar escrita técnica e recomendações básicas.
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast"></div>
+
+  <div id="achievementModal" class="modal hidden">
+    <div class="modal-card">
+      <button class="modal-close" id="closeModal">×</button>
+      <div class="modal-icon" id="modalIcon">🏅</div>
+      <span class="eyebrow">Conquista desbloqueada</span>
+      <h3 id="modalTitle">Primeira conquista</h3>
+      <p id="modalDesc">Você desbloqueou uma conquista.</p>
+      <button class="primary full" id="modalOk">Continuar</button>
+    </div>
+  </div>
+
+  <div id="missionSummary" class="modal hidden">
+    <div class="modal-card wide">
+      <button class="modal-close" id="closeSummary">×</button>
+      <div class="modal-icon">✅</div>
+      <span class="eyebrow">Missão concluída</span>
+      <h3 id="summaryTitle">Missão</h3>
+      <p id="summaryDesc">Você concluiu a missão.</p>
+      <div class="summary-rewards">
+        <div><span>XP</span><strong id="summaryXp">+0</strong></div>
+        <div><span>CyberCoins</span><strong id="summaryCoins">+0</strong></div>
+        <div><span>Pontos</span><strong id="summaryScore">+0</strong></div>
+      </div>
+      <button class="primary full" id="summaryOk">Continuar</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
